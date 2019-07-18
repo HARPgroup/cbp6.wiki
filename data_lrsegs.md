@@ -9,8 +9,8 @@ shp2pgsql p6_lrsegs_4326/P6Beta_v3_LRSegs_081516 > P6Beta_v3_LRSegs_081516.sql
 cat P6Beta_v3_LRSegs_081516.sql | psql -h dbase2 drupal.alpha
 
 copy (
-  select lndrvrseg as name, 
-  'cbp6_' || lndrvrseg as hydrocode, 
+  select fips_nhl || '_' || riverseg as name, 
+  'cbp6_' || fips_nhl || '_' || riverseg hydrocode, 
   'landunit' as bundle,
   'cbp6_lrseg' as ftype, 
 st_astext(st_setsrid(geom,4326)) as wkt, 
